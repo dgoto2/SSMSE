@@ -21,4 +21,6 @@ Useful links:
 
 Authors:
 
+- Kathryn Doering <kathryn.doering@noaa.gov>
+
 - Nathan Vaughan <nathan.vaughan@noaa.gov>

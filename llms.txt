@@ -102,26 +102,33 @@ Software, 8(90), 4937, <https://doi.org/10.21105/joss.04937>
 To install SSMSE from github:
 
 ``` r
+
 remotes::install_github("nmfs-ost/SSMSE")
 ```
 
 You can read the help files with
 
 ``` r
+
 ?SSMSE
 ```
 
 Note that when SSMSE is installed, [Stock
 Synthesis](https://github.com/nmfs-ost/ss3-source-code) binaries are
 included in the `SSMSE/bin/` folder downloaded to the user’s local R
-library. Currently, Stock Synthesis 3.30.18 is included and 3.30.21 has
-been tested. Separate binaries are included for Windows, Mac and Linux.
-Users may swap out these binaries, but SSMSE is not tested with all
-versions of SSMSE.
+library. SSMSE is being updated for compatibility with newer Stock
+Synthesis releases, including 3.30.24.2. The package logic recognizes
+both legacy and current SS3 file layouts (for example, `ss.par` or
+`ss3.par`, and the older `data.ss_new`/`data_echo.ss_new` outputs as
+well as the newer `data_expval.ss` and `data_boot_001.ss` files).
+Separate binaries are included for Windows, Mac and Linux. Users may
+swap out these binaries, but SSMSE is not tested with all versions of
+SSMSE.
 
 To swap out the binaries replace them in the installed version of SS3:
 
 ``` r
+
 # use the path_to_ss3 for the operating system you use.
 # for windows
 path_to_ss3 <- system.file("bin", "Windows64", "ss.exe", package = "SSMSE")
@@ -133,16 +140,15 @@ path_to_ss3 <- system.file("bin", "Windows64", "ss.exe", package = "SSMSE")
 # path_to_ss3 <- system.file("bin", "Linux64", "ss3", package = "SSMSE")
 
 # Overwrite the included SSMSE binary
-r4ss::get_ss3_exe(dir = path_to_ss3, version = "3.30.21")
+r4ss::get_ss3_exe(dir = path_to_ss3, version = "3.30.24.2")
 
 # For Linux and Mac, the permissions may need to be changed on the binary so that it is executable.
 ```
 
-Note that if you swap the binaries yourself, you will still see a
-message when you load SSMSE that SSMSE is using Stock Synthesis version
-3.30.18, even though this is not true. To verify which version of SS3 is
-being used, check on the header information in the files produced when
-running simulations.
+Note that if you swap the binaries yourself, you may still see a message
+when you load SSMSE that refers to the packaged default version. To
+verify which version of SS3 is actually being used, check the header
+information in the files produced when running simulations.
 
 # Troubleshooting Installation
 
@@ -206,6 +212,7 @@ First, we will load the `SSMSE` package and create a folder in which to
 run the example:
 
 ``` r
+
 library(SSMSE) # load the package
 ## Welcome to SSMSE version 0.3.0 using Stock Synthesis 3.30.18.
 library(r4ss) # install using remotes::install_github("r4ss/r4ss)
@@ -222,6 +229,7 @@ library(r4ss) # install using remotes::install_github("r4ss/r4ss)
 ```
 
 ``` r
+
 # Create a folder for the output in the working directory.
 run_SSMSE_dir <- file.path("run_SSMSE-ex")
 dir.create(run_SSMSE_dir)
@@ -243,6 +251,7 @@ that the steepness parameter is 1, and save the modified cod OM for
 scenario 2 in a new folder in the `run_SSMSE_dir` directory.
 
 ``` r
+
 cod_mod_path <- system.file("extdata", "models", "cod", package = "SSMSE")
 # develop_OMs will save a model called "cod_SR_BH_steep_1" in the out_dir
 # specified
@@ -268,6 +277,7 @@ standard deviations as the historical deviations with 0 mean (the
 assumed default).
 
 ``` r
+
 # Start from a list created by a helper function
 template_mod_change <- create_future_om_list()
 # add recruitment deviations
@@ -308,6 +318,7 @@ The following specifies that the value for selectivity varies randomly
 around the base value with a sd of 0.2.
 
 ``` r
+
 # put together the change for selectivity (random values around the orig val, with
 # an sd of 0.2)
 mod_change_sel <- template_mod_change[[1]]
@@ -341,6 +352,7 @@ Finally, add these two changes together into an object to pass to
 `run_SSMSE`
 
 ``` r
+
 future_om_list_recdevs_sel <- list(
   rec_dev_specify,
   mod_change_sel
@@ -355,6 +367,7 @@ be used to construct a simple sampling structure consistent with an
 input data file:
 
 ``` r
+
 datfile <- system.file("extdata", "models", "cod", "ss3.dat", package = "SSMSE")
 sample_struct_1_scen <- create_sample_struct(dat = datfile, nyrs = 6) # note warning
 ## Warning in FUN(X[[i]], ...): Pattern not found for lencomp: FltSvy 1, Seas 1.
@@ -406,6 +419,7 @@ their own input. In this case, we will remove sampling length comps all
 together:
 
 ``` r
+
 sample_struct_1_scen$lencomp <- NULL # don't use length sampling
 ```
 
@@ -413,6 +427,7 @@ The same sampling structure will be used for both scenarios, which we
 define in a list below:
 
 ``` r
+
 sample_struct_list_all <- list("h-ctl" = sample_struct_1_scen, "h-1" = sample_struct_1_scen)
 ```
 
@@ -435,6 +450,7 @@ procedure in both of these scenarios, although for a full MSE analysis,
 it is likely that multiple management procedures would be compared.
 
 ``` r
+
 fore <- r4ss::SS_readforecast(
   system.file("extdata", "models", "cod", "forecast.ss", package = "SSMSE"),
   verbose = FALSE
@@ -454,6 +470,7 @@ to make it unlikely that they will be used (these parameters are used
 for a ramp harvest control rule, which we do not want to use here):
 
 ``` r
+
 fore$BforconstantF
 ## [1] 0.03
 fore$BfornoF
@@ -464,6 +481,7 @@ Futhermore, `fore$Flimitfraction` is set to 1 so that the forecasted
 catch is set equal to the overfishing limit (for simplicity):
 
 ``` r
+
 fore$Flimitfraction
 ## [1] 1
 ```
@@ -471,6 +489,7 @@ fore$Flimitfraction
 Note that the number of forecast years is 1:
 
 ``` r
+
 fore$Nforecastyrs
 ## [1] 1
 ```
@@ -493,6 +512,7 @@ run the MSE analysis loop (note this will take some time to run, ~ 20
 min):
 
 ``` r
+
 run_res_path <- file.path(run_SSMSE_dir, "results")
 dir.create(run_res_path)
 res <- run_SSMSE(
@@ -529,6 +549,7 @@ for each scenario in `run_res_path` (since
 `out_dir_scen_vec = run_res_path` in this example):
 
 ``` r
+
 list.dirs(run_res_path, recursive = FALSE)
 ## [1] "run_SSMSE-ex/results/h-1"   "run_SSMSE-ex/results/h-ctl"
 ```
@@ -536,6 +557,7 @@ list.dirs(run_res_path, recursive = FALSE)
 Within each scenario is a folder for each scenario:
 
 ``` r
+
 # See folders for scenario 1.
 list.dirs(file.path(run_res_path, "h-ctl"), recursive = FALSE)
 ## [1] "run_SSMSE-ex/results/h-ctl/1" "run_SSMSE-ex/results/h-ctl/2"
@@ -547,6 +569,7 @@ And within each scenario folder, there are folders containing the SS3
 models that were run by `run_SSMSE`.
 
 ``` r
+
 # see folders for the first iteration of scenario 1
 list.dirs(file.path(run_res_path, "h-ctl", "1"), recursive = FALSE)
 ## [1] "run_SSMSE-ex/results/h-ctl/1/cod_EM_103" 
@@ -583,6 +606,7 @@ results in a list of 3 dataframes, one for scalar outputs (named
 the results are stored.
 
 ``` r
+
 # Summarize 1 iteration of output
 summary <- SSMSE_summary_all(run_res_path)
 ## Extracting results from 2 scenarios
@@ -599,6 +623,7 @@ black (depending on the scenario), and the estimation model runs are
 shown in orange, and the scenarios are shown on different subplots:
 
 ``` r
+
 library(ggplot2) # use install.packages("ggplot2") to install package if needed
 library(tidyr) # use install.packages("tidyr") to install package if needed
 library(dplyr) # use install.packages("dplyr") to install package if needed
@@ -618,6 +643,7 @@ Check there are no params on bounds or SSB that is way too small or way
 too large
 
 ``` r
+
 check_convergence <- function(summary, min_yr = 101, max_yr = 120, n_EMs = 5) {
   require(dplyr) # note: not the best way to do this
   if (any(!is.na(summary$scalar$params_on_bound))) {
@@ -660,6 +686,7 @@ operating model. A similar plot could be made for any parameter of
 interest.
 
 ``` r
+
 # plot SSB by year and model run
 ggplot2::ggplot(
   data = subset(summary$ts, model_run %in% c("cod_OM", "cod_SR_BH_steep_1_OM", "cod_EM_103")),
@@ -685,6 +712,7 @@ Now, we calculate and plot the performance metric, which is average
 spawning stock biomass (SSB) from years 104 to 106.
 
 ``` r
+
 # get_SSB_avg calculates the SSB in each year for each
 # iteration of the operating model, then takes the average over the years from
 # min_yr, to max_year. It uses the summary object as input to do these
@@ -740,6 +768,7 @@ consequences of misspecifying steepness in the stock assessment.
 If you wish to delete the files created from this example, you can use:
 
 ``` r
+
 unlink(run_SSMSE_dir, recursive = TRUE)
 ```
 
@@ -752,6 +781,7 @@ simple function that just sets future catches as half the sampled
 catches in a specified year:
 
 ``` r
+
 constant_catch_MS <- function(OM_dat, nyrs_assess, catch_yr = 100,
                               frac_catch = 0.5, ...) { # need to include ... to allow function to work
   # set catch the same as the previous year (sampled catch).
@@ -782,6 +812,7 @@ this function is available in a file custom_funs.R.
 This function can then be used in a call to `run_SSMSE`:
 
 ``` r
+
 run_result_custom <- run_SSMSE(
   scen_name_vec = "constant-catch", # name of the scenario
   out_dir_scen_vec = run_res_path, # directory in which to run the scenario
@@ -918,6 +949,8 @@ Oceanographic and Atmospheric Administration](https://www.noaa.gov) \|
   Calculate the coefficient of variation of catch
 - [`get_catch_sd()`](get_catch_sd.md) : Example Performance Metric:
   Calculate Standard Deviation of Catch
+- [`get_data_file()`](get_data_file.md) : Locate the SS3 data file(s)
+  associated with a model run.
 - [`get_dead_catch()`](get_dead_catch.md) : Get dead catch from the
   timeseries Report.sso table
 - [`get_full_sample_struct()`](get_full_sample_struct.md) : Get the full
@@ -937,6 +970,8 @@ Oceanographic and Atmospheric Administration](https://www.noaa.gov) \|
   of years for each iteration
 - [`get_retained_catch()`](get_retained_catch.md) : Get retained catch
   from the timeseries Report.sso table
+- [`get_ss_par_file()`](get_ss_par_file.md) : Locate the SS3 parameter
+  file used by a model run.
 - [`get_total_catch()`](get_total_catch.md) : Example Performance
   Metric: Calculate total catch over a range of years
 - [`last_yr_catch()`](last_yr_catch.md) : Last year catch used in the
@@ -964,8 +999,6 @@ Oceanographic and Atmospheric Administration](https://www.noaa.gov) \|
   using SS3 OM
 - [`run_SSMSE_scen()`](run_SSMSE_scen.md) : Run an MSE scenario using
   SS3 OM
-- [`run_ss_model()`](run_ss_model.md) : Run an operating or estimation
-  model
 - [`sample_vals()`](sample_vals.md) : Sample vals from normal random,
   lognormal random, or modified AR-1 process.
 - [`set_MSE_seeds()`](set_MSE_seeds.md) : Set the initial global,
@@ -983,4 +1016,6 @@ Oceanographic and Atmospheric Administration](https://www.noaa.gov) \|
 - [`update_basevals_env()`](update_basevals_env.md) : Update a sequence
   of base parameter annual values to account for a time varying
   environmental effects
+- [`update_ss3_version()`](update_ss3_version.md) : function for package
+  developers to update SS3 input files
 

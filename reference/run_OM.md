@@ -49,8 +49,8 @@ run_OM(
 
   If set to TRUE, and the run fails, a new folder called error_check
   will be created, and the model will be run from control start values
-  instead of ss.par. The 2 par files are then compared to help debug the
-  issue with the model run. Defaults to TRUE.
+  instead of ss3.par. The 2 par files are then compared to help debug
+  the issue with the model run. Defaults to TRUE.
 
 - sample_catch:
 

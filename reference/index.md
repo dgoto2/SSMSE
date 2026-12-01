@@ -88,6 +88,8 @@
   Calculate the coefficient of variation of catch
 - [`get_catch_sd()`](get_catch_sd.md) : Example Performance Metric:
   Calculate Standard Deviation of Catch
+- [`get_data_file()`](get_data_file.md) : Locate the SS3 data file(s)
+  associated with a model run.
 - [`get_dead_catch()`](get_dead_catch.md) : Get dead catch from the
   timeseries Report.sso table
 - [`get_full_sample_struct()`](get_full_sample_struct.md) : Get the full
@@ -107,6 +109,8 @@
   of years for each iteration
 - [`get_retained_catch()`](get_retained_catch.md) : Get retained catch
   from the timeseries Report.sso table
+- [`get_ss_par_file()`](get_ss_par_file.md) : Locate the SS3 parameter
+  file used by a model run.
 - [`get_total_catch()`](get_total_catch.md) : Example Performance
   Metric: Calculate total catch over a range of years
 - [`last_yr_catch()`](last_yr_catch.md) : Last year catch used in the
@@ -134,8 +138,6 @@
   using SS3 OM
 - [`run_SSMSE_scen()`](run_SSMSE_scen.md) : Run an MSE scenario using
   SS3 OM
-- [`run_ss_model()`](run_ss_model.md) : Run an operating or estimation
-  model
 - [`sample_vals()`](sample_vals.md) : Sample vals from normal random,
   lognormal random, or modified AR-1 process.
 - [`set_MSE_seeds()`](set_MSE_seeds.md) : Set the initial global,
@@ -153,3 +155,5 @@
 - [`update_basevals_env()`](update_basevals_env.md) : Update a sequence
   of base parameter annual values to account for a time varying
   environmental effects
+- [`update_ss3_version()`](update_ss3_version.md) : function for package
+  developers to update SS3 input files
